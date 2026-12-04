@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タムゾウ | フリーランス ITエンジニア ポートフォリオ</title>
+<meta name="description" content="ゲーム開発 20年超 × 業務システム・DX開発。C/C++・C#・TypeScript・Python など多言語で、要件定義からテストまで一貫対応するフリーランスエンジニア タムゾウのポートフォリオ。">
+<style>
+  :root {
+    --ink: #1b1f2a;
+    --ink-soft: #4a5163;
+    --muted: #7a8194;
+    --line: #e3e6ee;
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --night: #121826;
+    --night-2: #1b2336;
+    --accent: #ffb020;
+    --accent-ink: #8a5a00;
+    --game: #e5534b;
+    --biz: #2f7fd8;
+    --emb: #2a9d6f;
+    --web: #8b5cf6;
+    --radius: 14px;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(18, 24, 38, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  nav .logo { font-family: var(--mono); color: #fff; font-weight: 700; letter-spacing: .05em; text-decoration: none; }
+  nav .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: #c9d0e0; text-decoration: none; font-size: 14px; }
+  nav ul a:hover { color: var(--accent); }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 24px 24px,
+      radial-gradient(ellipse at 80% 0%, #24304d 0%, var(--night) 60%);
+    color: #fff;
+    padding: 88px 0 72px;
+  }
+  .hero .eyebrow { font-family: var(--mono); color: var(--accent); font-size: 14px; letter-spacing: .12em; margin: 0 0 14px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.25; margin: 0; letter-spacing: .02em; }
+  .hero h1 small { display: block; font-size: 16px; font-weight: 400; color: #aeb7cc; letter-spacing: .1em; margin-top: 8px; }
+  .hero .tagline { font-size: clamp(18px, 2.4vw, 22px); margin: 28px 0 10px; font-weight: 700; }
+  .hero .tagline em { font-style: normal; color: var(--accent); }
+  .hero .lead { color: #c9d0e0; max-width: 680px; margin: 0; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #1b1300; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,.28); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+  .now {
+    margin-top: 40px; display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; color: #dbe1ee;
+  }
+  .now i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 4px rgba(61,220,132,.2); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
+  .stat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 18px 20px; }
+  .stat b { display: block; font-family: var(--mono); font-size: 32px; color: #fff; line-height: 1.1; }
+  .stat b sup { font-size: 15px; color: var(--accent); margin-left: 2px; }
+  .stat span { font-size: 13px; color: #aeb7cc; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 80px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 36px; }
+  .sec-head .num { font-family: var(--mono); color: var(--accent-ink); font-size: 13px; letter-spacing: .15em; }
+  .sec-head h2 { font-size: 28px; margin: 4px 0 6px; }
+  .sec-head p { color: var(--ink-soft); margin: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  .strength .icon {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 700; margin-bottom: 14px; color: #fff;
+  }
+
+  /* ---------- skills ---------- */
+  .skill-group h3 { font-size: 14px; color: var(--muted); letter-spacing: .08em; margin: 0 0 12px; font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13px; padding: 4px 12px; border-radius: 999px;
+    background: #f1f3f8; border: 1px solid var(--line); color: var(--ink);
+  }
+  .tag.strong { background: #fff4dc; border-color: #ffd98a; color: var(--accent-ink); font-weight: 700; }
+  .legend-note { font-size: 13px; color: var(--muted); margin-top: 18px; }
+  .legend-note .tag { font-size: 12px; padding: 1px 10px; }
+
+  .process { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
+  .process div { text-align: center; font-size: 12px; padding: 10px 4px; border-radius: 8px; background: #f1f3f8; color: var(--ink-soft); }
+  .process div.on { background: var(--night); color: #fff; }
+  .process div b { display: block; font-family: var(--mono); font-size: 18px; }
+  @media (max-width: 640px) { .process { grid-template-columns: repeat(4, 1fr); } }
+
+  /* ---------- featured ---------- */
+  .work { display: flex; flex-direction: column; }
+  .work .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; letter-spacing: .04em; }
+  .pill.game { background: var(--game); }
+  .pill.biz { background: var(--biz); }
+  .pill.emb { background: var(--emb); }
+  .pill.web { background: var(--web); }
+  .work .period { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .work ul { margin: 12px 0 14px; padding-left: 18px; color: var(--ink-soft); font-size: 14px; }
+  .work .stack { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .work .stack span { font-family: var(--mono); font-size: 11px; background: #f1f3f8; padding: 2px 8px; border-radius: 6px; color: var(--ink-soft); }
+
+  /* ---------- era bar ---------- */
+  .era { margin: 8px 0 32px; }
+  .era-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #eceff5; }
+  .era-bar div { height: 100%; }
+  .era-axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* ---------- timeline ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .filters button {
+    font: inherit; font-size: 13px; cursor: pointer; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  }
+  .filters button[aria-pressed="true"] { background: var(--night); color: #fff; border-color: var(--night); }
+  .filters button .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl { position: relative; padding: 0 0 22px; }
+  .tl::before {
+    content: ""; position: absolute; left: -26px; top: 7px; width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--c, var(--muted));
+  }
+  .tl.game { --c: var(--game); } .tl.biz { --c: var(--biz); } .tl.emb { --c: var(--emb); } .tl.web { --c: var(--web); }
+  .tl .when { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .tl .when .cur { color: #1a9d5c; font-weight: 700; }
+  .tl h4 { margin: 2px 0 4px; font-size: 16px; }
+  .tl h4 small { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+  .tl p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .tl .stack { margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .tl.hidden { display: none; }
+
+  /* ---------- personal / vision ---------- */
+  .vision {
+    background: var(--night); color: #fff; border-radius: var(--radius); padding: 36px;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center;
+  }
+  .vision h3 { margin: 0 0 10px; font-size: 22px; }
+  .vision p { margin: 0; color: #c9d0e0; }
+  .vision ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .vision li { background: rgba(255,255,255,.06); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #dbe1ee; }
+  .vision li b { color: var(--accent); margin-right: 6px; }
+  @media (max-width: 760px) { .vision { grid-template-columns: 1fr; } }
+
+  .link-card { text-decoration: none; display: block; transition: border-color .15s ease, transform .15s ease; }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .link-card .url { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); margin-top: 10px; word-break: break-all; }
+
+  .lp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
+  .lp-head h3 { margin: 0 0 4px; font-size: 19px; }
+  .lp-head p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .btn-dark { background: var(--night); color: #fff; }
+  .btn-dark:hover { background: #24304d; }
+  .lp { display: flex; flex-direction: column; border-top: 3px solid var(--accent); }
+  .lp .genre { align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--accent-ink); background: #fff4dc; border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
+  .lp h3 small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .lp p { font-size: 14px; margin-bottom: 14px; }
+  .lp-links { margin-top: auto; display: flex; gap: 16px; font-size: 14px; font-weight: 700; }
+  .lp-links a { text-decoration: none; color: var(--accent-ink); }
+  .lp-links a:hover { text-decoration: underline; }
+  .lp-links a + a { color: var(--ink-soft); }
+
+  /* ---------- contact ---------- */
+  .contact { text-align: center; }
+  .contact .conditions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 30px; }
+  .contact .conditions span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 14px; }
+  .contact .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .contact .btn-ghost { color: var(--ink); border-color: var(--ink); }
+  .contact .btn-ghost:hover { background: var(--ink); color: #fff; }
+
+  footer { background: var(--night); color: #7f8aa3; text-align: center; font-size: 12px; padding: 26px 0; font-family: var(--mono); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">タムゾウ<span>.</span></a>
+    <ul>
+      <li><a href="#about">強み</a></li>
+      <li><a href="#skills">スキル</a></li>
+      <li><a href="#works">代表実績</a></li>
+      <li><a href="#career">経歴</a></li>
+      <li><a href="#personal">個人開発ゲーム</a></li>
+      <li><a href="#contact">ご依頼</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">&gt; FREELANCE SOFTWARE ENGINEER_</p>
+    <h1>タムゾウ<small>フリーランス ITエンジニア</small></h1>
+    <p class="tagline">「<em>面白い</em>」を生み出す発想と、「<em>安定</em>」を支える技術。</p>
+    <p class="lead">
+      メガドライブからWii・スマホまで20年以上のゲーム開発で磨いたエンジン設計力と、
+      業務システム・DX開発の実務経験をかけ合わせ、要件定義からテストまで一貫して対応する個人事業主のエンジニアです。
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#contact">お仕事のご相談</a>
+      <a class="btn btn-ghost" href="#career">経歴を見る →</a>
+    </div>
+    <div class="now"><i></i>現在：C# による Windows アプリケーション開発に参画中（2025年7月〜／フルリモート）</div>
+
+    <div class="stats">
+      <div class="stat"><b>35<sup>年</sup></b><span>エンジニア歴（1991〜）</span></div>
+      <div class="stat"><b>26<sup>件</sup></b><span>参画プロジェクト</span></div>
+      <div class="stat"><b>23<sup>年</sup></b><span>ゲーム開発（1993〜2016）</span></div>
+      <div class="stat"><b>15<sup>+</sup></b><span>実務で使った言語</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">01 / STRENGTHS</div>
+      <h2>強み</h2>
+      <p>スマホゲームからエンタープライズDXまで。多様な開発経験と構造化設計力で、複雑な課題を解決します。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card strength">
+        <div class="icon" style="background:var(--game)">01</div>
+        <h3>ゲーム開発で培った「ユーザーを引き込む」設計思想</h3>
+        <p>ユーザーが何を求め、どうすれば夢中になれるのか。単に動くアプリではなく、「面白い」体験を設計に落とし込むことに情熱を注いできました。描画エンジンや開発ツールの自作経験も豊富です。</p>
+      </div>
+      <div class="card strength">
+        <div class="icon" style="background:var(--biz)">02</div>
+        <h3>保守開発における「見えない課題」への共感</h3>
+        <p>既存システムの複雑さや表面化していない課題に、丁寧なヒアリングと徹底的な分析で向き合います。ServiceNow による社内DX開発・保守を約3年担当しました。</p>
+      </div>
+      <div class="card strength">
+        <div class="icon" style="background:var(--emb)">03</div>
+        <h3>未経験領域への短期キャッチアップ</h3>
+        <p>ROS、React Native、Django、Angular、ServiceNow、生成AI連携など、初めての技術でも短期間で戦力化。現在は Claude Code を使った AI 駆動開発も取り入れ、ブラウザゲーム6本の開発で実践しています。アセンブリからクラウドまで、レイヤーを問わず対応します。</p>
+      </div>
+      <div class="card strength">
+        <div class="icon" style="background:var(--web)">04</div>
+        <h3>要件定義からテストまでの一貫対応</h3>
+        <p>MVC ベースの構造化設計で、保守性・拡張性の高いシステムを構築。テックリードやプレイングマネージャーとして、崩れかけたプロジェクトを立て直した経験もあります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">02 / SKILLS</div>
+      <h2>スキルセット</h2>
+      <p>得意分野：ゲームアプリ開発（エンジン含む）・DX開発・保守・ドキュメンテーション</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card skill-group">
+        <h3>LANGUAGES</h3>
+        <div class="tags">
+          <span class="tag strong">C / C++</span>
+          <span class="tag strong">C#</span>
+          <span class="tag strong">JavaScript</span>
+          <span class="tag strong">TypeScript</span>
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">Swift</span>
+          <span class="tag">Objective-C</span>
+          <span class="tag">ActionScript 3</span>
+          <span class="tag">PHP</span>
+          <span class="tag">Perl</span>
+          <span class="tag">MEL</span>
+          <span class="tag">アセンブリ（V60 / 68000 / Z80 / MIPS）</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>FRAMEWORKS / PLATFORMS</h3>
+        <div class="tags">
+          <span class="tag strong">.NET Framework</span>
+          <span class="tag strong">ASP.NET MVC</span>
+          <span class="tag strong">ServiceNow（ITSM / CSM / ITOM）</span>
+          <span class="tag">Angular</span>
+          <span class="tag">React Native</span>
+          <span class="tag">Django</span>
+          <span class="tag">Unity</span>
+          <span class="tag">cocos2d-x</span>
+          <span class="tag">ROS</span>
+          <span class="tag">Adobe AIR / Flash</span>
+          <span class="tag">DirectX 11</span>
+          <span class="tag">iOS / Android</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>INFRA / DB / TOOLS</h3>
+        <div class="tags">
+          <span class="tag">AWS</span>
+          <span class="tag">Google App Engine</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Windows Server</span>
+          <span class="tag">Ubuntu / CentOS</span>
+          <span class="tag">Git / JIRA</span>
+          <span class="tag">Maya / Softimage プラグイン</span>
+          <span class="tag">ICE</span>
+          <span class="tag">CAN-BUS</span>
+          <span class="tag strong">Claude Code（AI駆動開発）</span>
+          <span class="tag">生成AI（ChatGPT API 連携）</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>GAME HARDWARE</h3>
+        <div class="tags">
+          <span class="tag">メガドライブ</span>
+          <span class="tag">アーケード／アトラクション筐体</span>
+          <span class="tag">PlayStation</span>
+          <span class="tag">PlayStation 2</span>
+          <span class="tag">ゲームボーイアドバンス</span>
+          <span class="tag">N-Gage</span>
+          <span class="tag">ニンテンドーDS</span>
+          <span class="tag">Wii</span>
+          <span class="tag">iOS / Android</span>
+          <span class="tag">ブラウザ</span>
+        </div>
+      </div>
+    </div>
+    <p class="legend-note"><span class="tag strong">強調</span> は直近の実務で特に使用している／得意とする技術です。</p>
+
+    <div class="card" style="margin-top:18px">
+      <h3>担当工程（直近案件を中心とした対応実績）</h3>
+      <div class="process">
+        <div class="on"><b>01</b>要件定義</div>
+        <div class="on"><b>02</b>基本設計</div>
+        <div class="on"><b>03</b>詳細設計</div>
+        <div class="on"><b>04</b>実装・単体</div>
+        <div class="on"><b>05</b>結合テスト</div>
+        <div class="on"><b>06</b>総合テスト</div>
+        <div class="on"><b>07</b>保守・運用</div>
+      </div>
+      <p style="margin-top:12px">企画・プロジェクト管理・ディレクション、海外ローカライズ、デザイナー向けツール開発の経験もあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED WORKS ===================== -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03 / FEATURED</div>
+      <h2>代表的な実績</h2>
+      <p>幅の広さが伝わる6件をピックアップしました。</p>
+    </div>
+    <div class="grid-3">
+
+      <article class="card work">
+        <div class="meta"><span class="pill biz">業務・DX</span><span class="period">2022 – 2025</span></div>
+        <h3>ServiceNow 社内DX開発・保守 ＋ AIアプリ</h3>
+        <ul>
+          <li>ITSM / CSM / ITOM の詳細設計・実装・テスト・リリース</li>
+          <li>学会参加手配の依頼Webサービスを開発</li>
+          <li>開発サポート向けAIアプリを企画書から作成</li>
+        </ul>
+        <div class="stack"><span>ServiceNow</span><span>JavaScript</span><span>Angular</span><span>ChatGPT API</span></div>
+      </article>
+
+      <article class="card work">
+        <div class="meta"><span class="pill emb">組込・IoT</span><span class="period">2019 – 2020</span></div>
+        <h3>国向け 深海AUVステーション</h3>
+        <ul>
+          <li>バッテリ電源・ドッキングセンサ等の制御を基本設計から担当</li>
+          <li>書式の異なる海外ハードウェア仕様を解析して実装</li>
+          <li>CAN-BUS 通信と ROS による複数企業機器の連携制御</li>
+        </ul>
+        <div class="stack"><span>C/C++</span><span>ROS</span><span>Ubuntu</span><span>SQLite</span></div>
+      </article>
+
+      <article class="card work">
+        <div class="meta"><span class="pill biz">業務・DX</span><span class="period">2017 – 2019</span></div>
+        <h3>顔認証 入退場システム</h3>
+        <ul>
+          <li>バックエンド管理画面（ASP.NET MVC）</li>
+          <li>入場者向け iOS / Android アプリ</li>
+          <li>Windows ログオン顔認証（Credential Provider）</li>
+        </ul>
+        <div class="stack"><span>C#</span><span>.NET</span><span>SQL Server</span><span>Swift</span><span>Java</span></div>
+      </article>
+
+      <article class="card work">
+        <div class="meta"><span class="pill game">ゲーム</span><span class="period">2012</span></div>
+        <h3>iOS 向けシューティングゲーム</h3>
+        <ul>
+          <li>ひとりでフルスタック開発（クライアント＋サーバーAPI）</li>
+          <li>企画・設計からリリース・運用まで一貫担当</li>
+          <li>Google App Engine でバックエンドを構築</li>
+        </ul>
+        <div class="stack"><span>ActionScript 3</span><span>Adobe AIR</span><span>Objective-C</span><span>GAE</span></div>
+      </article>
+
+      <article class="card work">
+        <div class="meta"><span class="pill game">ゲーム</span><span class="period">2001 – 2007</span></div>
+        <h3>任天堂ハード向けタイトル（GBA / DS / Wii）</h3>
+        <ul>
+          <li>描画エンジンと開発ツールを設計・実装</li>
+          <li>GBA タイトルで海外ローカライズとテックリードを担当</li>
+          <li>Wii タイトルで描画処理と Maya プラグインを担当</li>
+        </ul>
+        <div class="stack"><span>C/C++</span><span>NDK</span><span>Maya / MEL</span></div>
+      </article>
+
+      <article class="card work">
+        <div class="meta"><span class="pill emb">組込・IoT</span><span class="period">1994 – 1997</span></div>
+        <h3>テーマパークのアトラクション</h3>
+        <ul>
+          <li>6軸油圧モーションベースの制御</li>
+          <li>空気圧で動く人形・投影プロジェクタの制御</li>
+          <li>専用ハード向けクロス開発（V60 アセンブリ）</li>
+        </ul>
+        <div class="stack"><span>C</span><span>V60 / 68000 asm</span><span>ICE</span><span>Softimage</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAREER ===================== -->
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">04 / CAREER</div>
+      <h2>経歴（全26件）</h2>
+      <p>1991年から現在まで。分野で絞り込めます。</p>
+    </div>
+
+    <div class="era" aria-label="分野ごとのキャリア推移 1991〜2026">
+      <div class="era-bar" id="eraBar"></div>
+      <div class="era-axis"><span>1991</span><span>2000</span><span>2010</span><span>2020</span><span>2026</span></div>
+    </div>
+
+    <div class="filters" role="group" aria-label="分野で絞り込み">
+      <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" data-filter="game" aria-pressed="false"><span class="dot" style="background:var(--game)"></span>ゲーム</button>
+      <button type="button" data-filter="biz" aria-pressed="false"><span class="dot" style="background:var(--biz)"></span>業務・DX</button>
+      <button type="button" data-filter="emb" aria-pressed="false"><span class="dot" style="background:var(--emb)"></span>組込・IoT</button>
+      <button type="button" data-filter="web" aria-pressed="false"><span class="dot" style="background:var(--web)"></span>Web・スマホ</button>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ===================== PERSONAL ===================== -->
+<section id="personal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">05 / BEYOND WORK</div>
+      <h2>個人開発とこれから</h2>
+    </div>
+
+    <div class="lp-head">
+      <div>
+        <h3>ブラウザゲーム 6本（GitHub Pages で公開中）</h3>
+        <p>企画からゲームデザイン・実装・LP制作までひとりで手がけた、無料・インストール不要のブラウザゲームです。<br>開発には Claude Code と Gemini を活用し、ゲーム開発の経験と AI 駆動開発を組み合わせて6本を形にしました。</p>
+      </div>
+      <a class="btn btn-dark" href="https://tamtomozo.github.io/games/" target="_blank" rel="noopener">ゲームLP一覧を見る →</a>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:32px">
+      <article class="card lp">
+        <span class="genre">2D戦車バトル</span>
+        <h3>PLANET PANZER<small>惑星戦車バトル</small></h3>
+        <p>最大5両の戦車小隊を率いて、砂漠・氷雪・工業都市の惑星で全9作戦に挑む。</p>
+        <div class="lp-links">
+          <a href="https://tamtomozo.github.io/tank/lp/" target="_blank" rel="noopener">LPを見る →</a>
+          <a href="https://tamtomozo.github.io/tank/" target="_blank" rel="noopener">遊ぶ</a>
+        </div>
+      </article>
+      <article class="card lp">
+        <span class="genre">長距離飛行</span>
+        <h3>木製プロペラ長距離飛行<small>海の向こう・山の向こうへ</small></h3>
+        <p>燃料と天気と、引き返す勇気がすべて。海峡・諸島・山脈・大洋を越える全8コース。</p>
+        <div class="lp-links">
+          <a href="https://tamtomozo.github.io/wooden-prop-flight/lp/" target="_blank" rel="noopener">LPを見る →</a>
+          <a href="https://tamtomozo.github.io/wooden-prop-flight/?lang=ja" target="_blank" rel="noopener">遊ぶ</a>
+        </div>
+      </article>
+      <article class="card lp">
+        <span class="genre">機兵プログラミング</span>
+        <h3>IRON WASTELAND<small>荒野機兵戦記</small></h3>
+        <p>機兵をパーツから組み立て、タイルを並べて戦い方をプログラム。最大100体の群れとボスに挑む。</p>
+        <div class="lp-links">
+          <a href="https://tamtomozo.github.io/robo/lp/" target="_blank" rel="noopener">LPを見る →</a>
+          <a href="https://tamtomozo.github.io/robo/" target="_blank" rel="noopener">遊ぶ</a>
+        </div>
+      </article>
+      <article class="card lp">
+        <span class="genre">推理アドベンチャー</span>
+        <h3>隠された真実<small>HIDDEN TRUTH</small></h3>
+        <p>捜査一課の新人刑事として物証を集め、もっともらしい推理を崩していく全9事件。</p>
+        <div class="lp-links">
+          <a href="https://tamtomozo.github.io/mystery/lp/" target="_blank" rel="noopener">LPを見る →</a>
+          <a href="https://tamtomozo.github.io/mystery/" target="_blank" rel="noopener">遊ぶ</a>
+        </div>
+      </article>
+      <article class="card lp">
+        <span class="genre">2Dアクション</span>
+        <h3>やきたて！まるパン だいぼうけん<small>こどもも遊べる 2Dアクション</small></h3>
+        <p>てきを吸いこんで、カレーパンやメロンパンに変身。パンの国・海・岩山をめぐる全9ステージ。</p>
+        <div class="lp-links">
+          <a href="https://tamtomozo.github.io/game_pan/lp/" target="_blank" rel="noopener">LPを見る →</a>
+          <a href="https://tamtomozo.github.io/game_pan/?lang=ja" target="_blank" rel="noopener">遊ぶ</a>
+        </div>
+      </article>
+      <article class="card lp">
+        <span class="genre">2DアクションRPG</span>
+        <h3>白紙のグリモアと消えたスキルブック<small>見下ろし型アクションRPG</small></h3>
+        <p>「スキルゼロ」の冒険者が白紙の本にスキルを書き写し、幻の書を追う。</p>
+        <div class="lp-links">
+          <a href="https://tamtomozo.github.io/skillbook/lp/" target="_blank" rel="noopener">LPを見る →</a>
+          <a href="https://tamtomozo.github.io/skillbook/" target="_blank" rel="noopener">遊ぶ</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="vision">
+      <div>
+        <h3>地元・淡路島から、プログラミングの楽しさを。</h3>
+        <p>教えること・サポートすることに手応えを感じる性格です。将来は地元自治体と連携したプログラミング講座を開き、ゲーム開発で培った「面白さ」の作り方を次の世代に伝えたいと考えています。</p>
+      </div>
+      <ul>
+        <li><b>継続力</b>ジムに一年中通い続けています</li>
+        <li><b>粘り強さ</b>マリオのゲームは必ずクリアします</li>
+        <li><b>コスト感覚</b>倹約家で、子煩悩な一面も</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">06 / CONTACT</div>
+      <h2>お仕事のご相談</h2>
+      <p>「ユーザーを夢中にさせるアプリ」も、「ビジネスを止めない保守開発」も。お気軽にご相談ください。</p>
+    </div>
+    <div class="conditions">
+      <span>契約形態：業務委託（個人事業主）</span>
+      <span>拠点：兵庫県・淡路島</span>
+      <span>フルリモート対応</span>
+      <span>C# / C++ / Web / DX 案件歓迎</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 タムゾウ — Freelance Software Engineer</footer>
+
+<script>
+  // cat: game | biz | emb | web   ／ 期間は「YYYY.MM」形式
+  const CAREER = [
+    { from: "2025.07", to: null,      cat: "biz",  title: "Windows アプリケーション開発", note: "業務委託・フルリモート", desc: "C# による Windows デスクトップアプリケーションの開発に参画中。", stack: "C# / .NET / Windows" },
+    { from: "2025.04", to: "2025.05", cat: "biz",  title: "社内DX開発・保守（AIアプリ）", desc: "開発サポート向けAIアプリを企画書作成から実装・リリースまで担当。プロンプトチューニングと API×AI 連携を習得。", stack: "ServiceNow / JavaScript / Angular / ChatGPT" },
+    { from: "2024.09", to: "2025.03", cat: "biz",  title: "学会参加手配依頼 Webサービス開発", desc: "アプリの詳細設計・実装、テスト設計書の作成と実施。CSM・MIDサーバーを活用。", stack: "ServiceNow / JavaScript / Angular" },
+    { from: "2022.12", to: "2024.08", cat: "biz",  title: "社内DX開発・保守", desc: "ITSM・CSM・ITOM の詳細設計、実装、テスト、リリース対応までを担当。ローコード環境とテレワークで円滑に進行。", stack: "ServiceNow / JavaScript / Angular" },
+    { from: "2022.03", to: "2022.11", cat: "web",  title: "不動産会社向け 地域活性化スマートフォンアプリ", desc: "詳細設計からテストまで担当し、チームのテックリードとしてコミュニケーションを円滑に。", stack: "React Native / JavaScript / Swift / Java / Objective-C" },
+    { from: "2021.10", to: "2022.02", cat: "web",  title: "自動車メーカー向け 障害レポートシステム", desc: "管理画面とサーバーAPIの詳細設計・実装、テスト設計と実施を担当。", stack: "Python / Django / TypeScript / Angular / MySQL / AWS" },
+    { from: "2019.08", to: "2020.03", cat: "emb",  title: "国向け 深海AUVステーション", desc: "バッテリ電源・ドッキングセンサ・周辺機器の制御を基本設計から担当。大型実機でのテストにも対応。", stack: "C/C++ / ROS / CAN-BUS / Ubuntu / SQLite" },
+    { from: "2017.05", to: "2019.06", cat: "biz",  title: "顔認証 入退場システム", desc: "管理画面、入場者向けスマホアプリ、Windows ログオン顔認証、顔認証 WebAPI を設計・実装。", stack: "C# / ASP.NET MVC / SQL Server / Swift / Java / C++ / DirectX 11" },
+    { from: "2016.09", to: "2017.04", cat: "emb",  title: "図書館向け IoT デスク", desc: "NFC リーダーと電源アウトレットの制御を設計・実装。海外の開発会社と連携。", stack: "C# / .NET Framework / SQLite / Windows Server" },
+    { from: "2015.05", to: "2016.04", cat: "game", title: "ブラウザ向けソーシャルゲーム", desc: "要件定義から運用まで担当。ピクセルシェーダー開発、Git と JIRA を使ったアジャイル開発。", stack: "ActionScript 3 / Adobe AIR / C/C++ (ANE)" },
+    { from: "2015.02", to: "2015.05", cat: "game", title: "iOS 向けソーシャルゲーム", desc: "Unity クライアントの詳細設計・実装とテスト。", stack: "Unity / C# / NGUI" },
+    { from: "2012.10", to: "2012.12", cat: "game", title: "iOS 向けシューティングゲーム", desc: "クライアントとサーバーAPIをひとりでフルスタック開発し、リリースから運用まで担当。", stack: "ActionScript 3 / Adobe AIR / Objective-C / Google App Engine" },
+    { from: "2010.04", to: "2012.09", cat: "game", title: "ブラウザ向けソーシャルゲーム", desc: "ポータルサイト内タイトルの開発・進行管理、タイアップ施策、ガチャ実装と規制対応。スピード感のある開発運用を経験。", stack: "ActionScript 3 / Flash / Flex" },
+    { from: "2008.08", to: "2009.06", cat: "web",  title: "プロ野球 動画配信サービス", desc: "動画プレイヤー周りのインターフェースを設計・実装。ストリーミング通信と REST API を活用。", stack: "ActionScript 3 / Flash / PHP / Perl / Java" },
+    { from: "2007.11", to: "2008.04", cat: "game", title: "Wii 向けテレビゲーム", desc: "ミニゲーム、エフェクト、ムービー再生の設計・実装。", stack: "C/C++ / Wii SDK" },
+    { from: "2006.01", to: "2007.03", cat: "game", title: "Wii 向けテレビゲーム", desc: "描画エンジン、開発ツール、Maya プラグインを開発。企画やプロジェクト管理、デザイナーへの指示も担当。", stack: "C/C++ / MEL / Maya / Wii SDK" },
+    { from: "2005.11", to: "2005.12", cat: "game", title: "ニンテンドーDS 向けテレビゲーム", desc: "謎解きパートと開発ツールの設計・実装。", stack: "C/C++ / DS SDK" },
+    { from: "2003.10", to: "2004.03", cat: "game", title: "N-Gage 向けテレビゲーム", desc: "プランナー兼ディレクターとして企画作成、開発会社との折衝、進行管理を担当。", stack: "C/C++ / Symbian OS" },
+    { from: "2002.04", to: "2003.09", cat: "game", title: "GBA 向けテレビゲーム・海外ローカライズ", desc: "描画エンジン、ツール、ゲームシステムを担当。崩れかけたプロジェクトを企画面から立て直し、テックリードも務めた。", stack: "C / GBA SDK" },
+    { from: "2001.10", to: "2002.03", cat: "game", title: "GBA 向けテレビゲーム", desc: "企画の立ち上げから実装まで一貫して担当し、チームリーダーとして進行を管理。", stack: "C / GBA SDK" },
+    { from: "2000.08", to: "2001.09", cat: "game", title: "PlayStation 2 向けテレビゲーム", desc: "描画エンジンと Softimage プラグインを開発。リードデザイナーと描画表現を作り込んだ。", stack: "C++ / PS2 SDK / Softimage" },
+    { from: "1998.05", to: "2000.06", cat: "game", title: "PlayStation / PS2 タイトル試作", desc: "イベントスクリプト制御ツール、描画エンジン、ステージ・キャラクター制御を設計・実装。", stack: "C/C++ / PlayStation SDK / Linux" },
+    { from: "1997.07", to: "1998.04", cat: "game", title: "PlayStation 向けテレビゲーム", desc: "3D カメラとステージの制御を設計・実装。", stack: "C / PlayStation SDK" },
+    { from: "1994.01", to: "1997.03", cat: "emb",  title: "テーマパークのアトラクション", desc: "6軸油圧モーションベース、空気圧人形、スカウター表示、プロジェクタの制御。現場に泊まり込んで開発。", stack: "C / V60・68000 アセンブリ / ICE / Softimage" },
+    { from: "1993.04", to: "1993.12", cat: "game", title: "メガドライブ向けテレビゲーム", desc: "スプライトエンジンとアドベンチャーシーンを開発。ICE を使い、アセンブリでのチューニングを担当。", stack: "C / 68000 アセンブリ / ICE" },
+    { from: "1991.11", to: "1993.03", cat: "biz",  title: "広告代理店向け 経理システム", desc: "DB 編集インターフェースなど、Windows GUI の詳細設計と実装。", stack: "C / Windows 3.0" },
+  ];
+
+  const LABEL = { game: "ゲーム", biz: "業務・DX", emb: "組込・IoT", web: "Web・スマホ" };
+  const COLOR = { game: "var(--game)", biz: "var(--biz)", emb: "var(--emb)", web: "var(--web)" };
+  const fmt = s => { const [y, m] = s.split("."); return `${y}年${+m}月`; };
+  const months = (a, b) => {
+    const [y1, m1] = a.split(".").map(Number);
+    const [y2, m2] = (b || "2026.12").split(".").map(Number);
+    return (y2 - y1) * 12 + (m2 - m1) + 1;
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // timeline
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = CAREER.map(p => `
+    <div class="tl ${p.cat}" data-cat="${p.cat}">
+      <div class="when">${fmt(p.from)} – ${p.to ? fmt(p.to) : '<span class="cur">現在</span>'}　·　${LABEL[p.cat]}${p.to ? `　·　${months(p.from, p.to)}ヶ月` : ""}</div>
+      <h4>${esc(p.title)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</h4>
+      <p>${esc(p.desc)}</p>
+      <div class="stack">${esc(p.stack)}</div>
+    </div>`).join("");
+
+  // filters
+  document.querySelectorAll(".filters button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+      tl.querySelectorAll(".tl").forEach(el => el.classList.toggle("hidden", f !== "all" && el.dataset.cat !== f));
+    });
+  });
+
+  // era bar: 1991.01 – 2026.12 を、各案件の分野色で塗る（案件のない期間はグレー）
+  const START = 1991 * 12, END = 2026 * 12 + 11;
+  const toIdx = s => { const [y, m] = s.split(".").map(Number); return y * 12 + (m - 1); };
+  const slots = new Array(END - START + 1).fill(null);
+  [...CAREER].reverse().forEach(p => {
+    const a = toIdx(p.from) - START, b = (p.to ? toIdx(p.to) : END) - START;
+    for (let i = a; i <= b; i++) slots[i] = p.cat;
+  });
+  const segs = [];
+  slots.forEach(c => {
+    const last = segs[segs.length - 1];
+    if (last && last.c === c) last.n++; else segs.push({ c, n: 1 });
+  });
+  document.getElementById("eraBar").innerHTML = segs.map(s =>
+    `<div style="flex:${s.n};background:${s.c ? COLOR[s.c] : "transparent"}" title="${s.c ? LABEL[s.c] : ""}"></div>`).join("");
+</script>
+</body>
+</html>
